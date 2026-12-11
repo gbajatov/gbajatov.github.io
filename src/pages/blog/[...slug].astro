@@ -1,0 +1,32 @@
+---
+import { render } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Badge from "@/components/ui/Badge.astro";
+import { profile } from "@/data/profile";
+import { formatDate } from "@/lib/utils";
+import { getPublishedPosts } from "@/lib/posts";
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+<BaseLayout title={`${post.data.title} · ${profile.name}`} description={post.data.description}>
+  <article class="py-16">
+    <a href="/blog/" class="text-sm text-muted-foreground hover:text-foreground">← All posts</a>
+    <header class="mt-6 space-y-3">
+      <time datetime={post.data.pubDate.toISOString()} class="font-mono text-xs text-muted-foreground">{formatDate(post.data.pubDate)}</time>
+      <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">{post.data.title}</h1>
+      <p class="text-muted-foreground">{post.data.description}</p>
+      {post.data.tags.length > 0 && (
+        <div class="flex flex-wrap gap-1.5">{post.data.tags.map((t) => <Badge variant="outline">{t}</Badge>)}</div>
+      )}
+    </header>
+    <div class="prose prose-zinc mt-10 max-w-none dark:prose-invert prose-a:text-brand prose-pre:border prose-headings:tracking-tight">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,19 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { formatDate } from "@/lib/utils";
+interface Props { posts: CollectionEntry<"blog">[] }
+const { posts } = Astro.props;
+---
+<ul class="divide-y rounded-xl border">
+  {posts.map((post) => (
+    <li>
+      <a href={`/blog/${post.id}/`} class="group flex flex-col gap-1 p-5 transition-colors hover:bg-accent/50 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+        <div class="space-y-1">
+          <h3 class="font-medium group-hover:underline group-hover:underline-offset-4">{post.data.title}</h3>
+          <p class="text-sm text-muted-foreground">{post.data.description}</p>
+        </div>
+        <time datetime={post.data.pubDate.toISOString()} class="shrink-0 font-mono text-xs text-muted-foreground">{formatDate(post.data.pubDate)}</time>
+      </a>
+    </li>
+  ))}
+</ul>

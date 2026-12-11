@@ -1,0 +1,19 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PostList from "@/components/PostList.astro";
+import { profile } from "@/data/profile";
+import { getPublishedPosts } from "@/lib/posts";
+
+const posts = await getPublishedPosts();
+---
+<BaseLayout title={`Blog · ${profile.name}`} description="Notes on architecture, Azure and modernization.">
+  <section class="py-16">
+    <h1 class="text-3xl font-semibold tracking-tight">Blog</h1>
+    <p class="mt-2 text-muted-foreground">
+      Notes on architecture, Azure and modernization. Subscribe via <a class="underline underline-offset-4 hover:text-foreground" href="/rss.xml">RSS</a>.
+    </p>
+    <div class="mt-8">
+      <PostList posts={posts} />
+    </div>
+  </section>
+</BaseLayout>
