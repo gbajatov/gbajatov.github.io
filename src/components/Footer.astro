@@ -1,0 +1,15 @@
+---
+import { profile } from "@/data/profile";
+const year = new Date().getFullYear();
+---
+<footer class="mt-24 border-t">
+  <div class="mx-auto flex max-w-3xl flex-col gap-2 px-6 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+    <p>© {year} {profile.name}</p>
+    <div class="flex gap-4">
+      <a class="hover:text-foreground" href={`mailto:${profile.email}`}>Email</a>
+      <a class="hover:text-foreground" href={profile.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a class="hover:text-foreground" href={profile.links.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="hover:text-foreground" href="/rss.xml">RSS</a>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,110 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Section from "@/components/Section.astro";
+import Card from "@/components/ui/Card.astro";
+import Badge from "@/components/ui/Badge.astro";
+import PostList from "@/components/PostList.astro";
+import { buttonVariants } from "@/components/ui/button";
+import { profile, positions, certifications, projects } from "@/data/profile";
+import { getPublishedPosts } from "@/lib/posts";
+import BrandIcon from "@/components/BrandIcon.astro";
+import { Mail, MapPin, Award, GraduationCap, ArrowRight } from "lucide-react";
+
+const posts = (await getPublishedPosts()).slice(0, 3);
+---
+<BaseLayout>
+  <!-- About me -->
+  <section id="about" class="py-16 sm:py-24">
+    <p class="font-mono text-sm text-brand">{profile.title}</p>
+    <h1 class="mt-2 text-4xl font-semibold tracking-tight sm:text-5xl">{profile.name}</h1>
+    <div class="mt-6 space-y-4 text-muted-foreground leading-relaxed">
+      {profile.intro.map((p) => <p>{p}</p>)}
+    </div>
+
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href={`mailto:${profile.email}`} class={buttonVariants()}><Mail /> {profile.email}</a>
+      <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" class={buttonVariants({ variant: "outline" })}><BrandIcon name="linkedin" /> LinkedIn</a>
+      <a href={profile.links.github} target="_blank" rel="noopener noreferrer" class={buttonVariants({ variant: "outline" })}><BrandIcon name="github" /> GitHub</a>
+    </div>
+    <p class="mt-4 flex items-center gap-1.5 text-sm text-muted-foreground"><MapPin className="size-4" /> {profile.location}</p>
+
+    <div class="mt-10 grid gap-6 sm:grid-cols-[2fr_1fr]">
+      <div>
+        <h2 class="mb-3 text-sm font-medium text-muted-foreground">Key skills</h2>
+        <div class="flex flex-wrap gap-2">
+          {profile.skills.map((s) => <Badge>{s}</Badge>)}
+        </div>
+      </div>
+      <div>
+        <h2 class="mb-3 text-sm font-medium text-muted-foreground">Education</h2>
+        <div class="flex gap-3 text-sm">
+          <GraduationCap className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+          <div>
+            <p class="font-medium">{profile.education.degree}</p>
+            <p class="text-muted-foreground">{profile.education.faculty}</p>
+            <p class="text-muted-foreground">{profile.education.school} · {profile.education.year}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <Section id="experience" title="Experience" description="Positions held over 15 years of building and architecting software.">
+    <ol class="relative space-y-8 border-l pl-6">
+      {positions.map((p) => (
+        <li class="relative">
+          <span class="absolute top-1.5 -left-[29px] size-2.5 rounded-full border-2 border-background bg-foreground ring-1 ring-border"></span>
+          <p class="font-mono text-xs text-muted-foreground">{p.period}</p>
+          <h3 class="mt-1 font-medium">{p.role}</h3>
+          <p class="text-sm text-muted-foreground">{p.company}</p>
+          {p.summary && <p class="mt-2 text-sm leading-relaxed text-muted-foreground">{p.summary}</p>}
+        </li>
+      ))}
+    </ol>
+  </Section>
+
+  <!-- Certifications -->
+  <Section id="certifications" title="Certifications">
+    <ul class="grid gap-3 sm:grid-cols-2">
+      {certifications.map((c) => (
+        <li class="flex items-start gap-3 rounded-lg border p-4">
+          <Award className="mt-0.5 size-5 shrink-0 text-muted-foreground" />
+          <div>
+            <p class="text-sm font-medium leading-snug">{c.name}</p>
+            <p class="mt-1 text-xs text-muted-foreground">{c.issuer} · since {c.since}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <a href={profile.links.credly} target="_blank" rel="noopener noreferrer" class={buttonVariants({ variant: "link", class: "mt-4 px-0" })}>
+      Verify on Credly <ArrowRight />
+    </a>
+  </Section>
+
+  <!-- Projects -->
+  <Section id="projects" title="Projects" description="Selected engagements. Client names are kept confidential.">
+    <div class="grid gap-4">
+      {projects.map((p) => (
+        <Card>
+          <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+            <h3 class="font-semibold leading-snug">{p.title}</h3>
+            <span class="shrink-0 font-mono text-xs text-muted-foreground">{p.period}</span>
+          </div>
+          <p class="-mt-2 text-sm text-muted-foreground">{p.role}</p>
+          <p class="text-sm leading-relaxed">{p.description}</p>
+          <div class="flex flex-wrap gap-1.5">
+            {p.tech.map((t) => <Badge>{t}</Badge>)}
+            {p.sdlc?.map((t) => <Badge variant="outline" class="text-muted-foreground">{t}</Badge>)}
+          </div>
+        </Card>
+      ))}
+    </div>
+  </Section>
+
+  <!-- Blog -->
+  <Section id="blog" title="Blog" description="Notes on architecture, Azure and modernization.">
+    <PostList posts={posts} />
+    <a href="/blog/" class={buttonVariants({ variant: "link", class: "mt-4 px-0" })}>All posts <ArrowRight /></a>
+  </Section>
+</BaseLayout>

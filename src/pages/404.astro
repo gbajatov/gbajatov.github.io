@@ -1,0 +1,11 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { buttonVariants } from "@/components/ui/button";
+---
+<BaseLayout title="Page not found">
+  <section class="py-32 text-center">
+    <p class="font-mono text-sm text-muted-foreground">404</p>
+    <h1 class="mt-2 text-3xl font-semibold tracking-tight">Page not found</h1>
+    <a href="/" class={buttonVariants({ variant: "outline", class: "mt-8" })}>Back home</a>
+  </section>
+</BaseLayout>
