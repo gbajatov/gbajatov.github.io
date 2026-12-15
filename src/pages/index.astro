@@ -8,7 +8,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { profile, positions, certifications, projects } from "@/data/profile";
 import { getPublishedPosts } from "@/lib/posts";
 import BrandIcon from "@/components/BrandIcon.astro";
-import { Mail, MapPin, Award, GraduationCap, ArrowRight } from "lucide-react";
+import { MapPin, Award, GraduationCap, ArrowRight } from "lucide-react";
 
 const posts = (await getPublishedPosts()).slice(0, 3);
 ---
@@ -22,8 +22,7 @@ const posts = (await getPublishedPosts()).slice(0, 3);
     </div>
 
     <div class="mt-8 flex flex-wrap gap-3">
-      <a href={`mailto:${profile.email}`} class={buttonVariants()}><Mail /> {profile.email}</a>
-      <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" class={buttonVariants({ variant: "outline" })}><BrandIcon name="linkedin" /> LinkedIn</a>
+      <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" class={buttonVariants()}><BrandIcon name="linkedin" /> Contact me on LinkedIn</a>
       <a href={profile.links.github} target="_blank" rel="noopener noreferrer" class={buttonVariants({ variant: "outline" })}><BrandIcon name="github" /> GitHub</a>
     </div>
     <p class="mt-4 flex items-center gap-1.5 text-sm text-muted-foreground"><MapPin className="size-4" /> {profile.location}</p>
