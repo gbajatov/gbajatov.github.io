@@ -1,10 +1,9 @@
-// Content sourced from "Goce Bajatov CV 2026". The phone number is intentionally omitted.
+// Content sourced from "Goce Bajatov CV 2026". Phone and email are intentionally omitted: contact goes through LinkedIn.
 
 export const profile = {
   name: "Goce Bajatov",
   title: "Azure Software Architect",
   location: "Skopje, Macedonia",
-  email: "gbajatov@gmail.com",
   links: {
     linkedin: "https://mk.linkedin.com/in/goce-bajatov-01672340",
     github: "https://github.com/gbajatov",
