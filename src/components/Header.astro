@@ -7,6 +7,7 @@ const nav = [
   { href: "/#experience", label: "Experience" },
   { href: "/#certifications", label: "Certifications" },
   { href: "/#projects", label: "Projects" },
+  { href: "/#experiments", label: "Experiments" },
   { href: "/blog/", label: "Blog" },
 ];
 ---
@@ -14,14 +15,14 @@ const nav = [
   <div class="mx-auto flex h-14 max-w-3xl items-center justify-between gap-4 px-6">
     <a href="/" class="font-semibold tracking-tight">{profile.name}</a>
     <nav class="flex items-center gap-1 text-sm">
-      <ul class="hidden items-center gap-1 sm:flex">
+      <ul class="hidden items-center gap-1 md:flex">
         {nav.map((item) => (
           <li>
             <a href={item.href} class="rounded-md px-2.5 py-1.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground">{item.label}</a>
           </li>
         ))}
       </ul>
-      <a href="/blog/" class="rounded-md px-2.5 py-1.5 text-muted-foreground hover:text-foreground sm:hidden">Blog</a>
+      <a href="/blog/" class="rounded-md px-2.5 py-1.5 text-muted-foreground hover:text-foreground md:hidden">Blog</a>
       <ThemeToggle client:load />
     </nav>
   </div>

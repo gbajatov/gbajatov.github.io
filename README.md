@@ -12,7 +12,7 @@ npm run build    # type-check and build to ./dist
 
 ## Content
 
-- CV content (about, experience, certifications, projects): `src/data/profile.ts`
+- CV content (about, experience, certifications, projects) and experiments: `src/data/profile.ts`
 - Blog posts: Markdown files in `src/content/blog/` (front matter: `title`, `description`, `pubDate`, optional `tags`, `draft`). RSS is at `/rss.xml`.
 
 ## Deploy
