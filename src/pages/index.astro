@@ -5,10 +5,10 @@ import Card from "@/components/ui/Card.astro";
 import Badge from "@/components/ui/Badge.astro";
 import PostList from "@/components/PostList.astro";
 import { buttonVariants } from "@/components/ui/button";
-import { profile, positions, certifications, projects } from "@/data/profile";
+import { profile, positions, certifications, projects, experiments } from "@/data/profile";
 import { getPublishedPosts } from "@/lib/posts";
 import BrandIcon from "@/components/BrandIcon.astro";
-import { MapPin, Award, GraduationCap, ArrowRight } from "lucide-react";
+import { MapPin, Award, GraduationCap, ArrowRight, ExternalLink } from "lucide-react";
 
 const posts = (await getPublishedPosts()).slice(0, 3);
 ---
@@ -95,6 +95,29 @@ const posts = (await getPublishedPosts()).slice(0, 3);
           <div class="flex flex-wrap gap-1.5">
             {p.tech.map((t) => <Badge>{t}</Badge>)}
             {p.sdlc?.map((t) => <Badge variant="outline" class="text-muted-foreground">{t}</Badge>)}
+          </div>
+        </Card>
+      ))}
+    </div>
+  </Section>
+
+  <!-- Experiments -->
+  <Section id="experiments" title="Experiments" description="Small things I build to try out an idea, often with AI assistance.">
+    <div class="grid gap-4">
+      {experiments.map((e) => (
+        <Card>
+          <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+            <h3 class="font-semibold leading-snug">{e.title}</h3>
+            <span class="shrink-0 font-mono text-xs text-muted-foreground">{e.period}</span>
+          </div>
+          <p class="-mt-2 text-sm text-muted-foreground">{e.summary}</p>
+          {e.description.map((d) => <p class="text-sm leading-relaxed">{d}</p>)}
+          <div class="flex flex-wrap gap-1.5">
+            {e.tech.map((t) => <Badge>{t}</Badge>)}
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a href={e.links.live} target="_blank" rel="noopener noreferrer" class={buttonVariants({ size: "sm" })}>Try it <ExternalLink /></a>
+            <a href={e.links.source} target="_blank" rel="noopener noreferrer" class={buttonVariants({ variant: "outline", size: "sm" })}><BrandIcon name="github" /> Source</a>
           </div>
         </Card>
       ))}

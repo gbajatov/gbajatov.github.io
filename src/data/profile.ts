@@ -175,3 +175,29 @@ export const projects: Project[] = [
     tech: ["Java 7", "Spring"],
   },
 ];
+
+export type Experiment = {
+  title: string;
+  period: string;
+  summary: string;
+  description: string[];
+  tech: string[];
+  links: { live: string; source: string };
+};
+
+export const experiments: Experiment[] = [
+  {
+    title: "Cineplexx quick check",
+    period: "Dec 2026",
+    summary: "Which movie showings in Skopje still have seats together?",
+    description: [
+      "A small page that checks the projections at Cineplexx Skopje. Pick a movie, the projection type (2D, 3D and so on), the dates and the size of your group. It reads the seat map of every matching showing and lists the free seats that are side by side, so there is no need to open each showing one by one.",
+      "I built it quickly with Claude's help. It is a static page in plain JavaScript that only reads Cineplexx's public API. It never holds or books seats; a link takes you to Cineplexx for that. It is not affiliated with Cineplexx.",
+    ],
+    tech: ["JavaScript", "GitHub Pages", "Built with Claude"],
+    links: {
+      live: "https://gbajatov.github.io/cineplex-quick-check/",
+      source: "https://github.com/gbajatov/cineplex-quick-check",
+    },
+  },
+];
